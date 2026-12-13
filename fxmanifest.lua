@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'Forge - Job Center'
 description 'Central de empregos e contatos, com editor administrativo'
-version '1.2.2'
+version '1.2.3'
 
 dependencies { 'pr_bridge', '/onesync' }
 shared_scripts { '@pr_bridge/init.lua', 'shared/config.lua', 'shared/schema.lua' }

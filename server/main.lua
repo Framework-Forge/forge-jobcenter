@@ -64,6 +64,19 @@ local function admin(src)
     local first, second = IsPlayerAceAllowed(src, C.ace), IsPlayerAceAllowed(src, C.inheritAce)
     return first == true or first == 1 or second == true or second == 1
 end
+
+exports('CanOpenForgeBossPanel', function(src)
+    return GetInvokingResource() == 'forge-boss' and type(src) == 'number'
+        and src > 0 and admin(src)
+end)
+
+pr_lib.addCommand(C.command, {
+    help = 'Abrir a administração do Forge Job Center',
+    canAccess = admin,
+    suggestionAccess = admin,
+}, function(src)
+    if src > 0 and admin(src) then TriggerClientEvent(prefix .. 'openAdminCommand', src) end
+end)
 local function identifier(src)
     local value = GetPlayerIdentifierByType(src, 'license')
     return type(value) == 'string' and #value <= 80 and value:match('^license:[a-f0-9]+$') and value or nil

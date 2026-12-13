@@ -44,9 +44,17 @@ local function open(kind, id)
     view, session, currentNpc = kind == 'admin' and 'admin' or result.data.mode, result.data.token, id
     N.focus(true, true, false)
     N.send('open', { mode = view, payload = result.data })
+    return true
 end
 
-RegisterCommand(C.command, function() open('admin') end, false)
+RegisterNetEvent(prefix .. 'openAdminCommand', function()
+    if source == 65535 then open('admin') end
+end)
+
+exports('OpenAdminPanel', function()
+    if GetInvokingResource() ~= 'forge-boss' then return false end
+    return open('admin') == true
+end)
 
 local function removeNpc(id)
     local p = npcs[id]
